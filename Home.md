@@ -2,11 +2,15 @@ O2Cache
 =======
 O2System features wrappers around some of the most popular forms of fast and dynamic caching. All but file-based caching require specific server requirements, and a Fatal Exception will be thrown if server requirements are not met.
 
-Files Driver
-----------
-```
-$cache = new \O2System\Cache;
-$files = $cache->setup(['driver' => 'files', 'path' => 'path/to/cache/directory/']);
+Using Files Storage Engine
+--------------------------
+```php
+use O2System\Cache
+$cache = new Cache;
+$files = $cache->setup(array(
+    'driver' => 'files', 
+    'path' => 'path/to/cache/directory/'
+));
 
 if( ! $foo = $files->get('foo') )
 {
@@ -18,10 +22,11 @@ if( ! $foo = $files->get('foo') )
 }
 ```
 
-APC Driver
-----------
-```
-$cache = new \O2System\Cache;
+Using APC Storage Engine
+------------------------
+```php
+use O2System\Cache
+$cache = new Cache;
 $apc = $cache->setup(['driver' => 'apc']);
 
 if( ! $foo = $apc->get('foo') )
@@ -34,10 +39,11 @@ if( ! $foo = $apc->get('foo') )
 }
 ```
 
-Memcached Driver
-----------
-```
-$cache = new \O2System\Cache;
+Using Memcached Storage Engine
+------------------------------
+```php
+use O2System\Cache
+$cache = new Cache;
 $memcached = $cache->setup(['driver' => 'memcached', 'host' => '127.0.0.1', 'port' => 11211, 'weight' => 1]);
 
 if( ! $foo = $memcached->get('foo') )
@@ -50,10 +56,11 @@ if( ! $foo = $memcached->get('foo') )
 }
 ```
 
-Wincache Driver
-----------
-```
-$cache = new \O2System\Cache;
+Using Wincache Storage Engine
+-----------------------------
+```php
+use O2System\Cache
+$cache = new Cache;
 $wincache = $cache->setup(['driver' => 'wincache']);
 
 if( ! $foo = $wincache->get('foo') )
@@ -66,10 +73,11 @@ if( ! $foo = $wincache->get('foo') )
 }
 ```
 
-Redis Driver
-----------
-```
-$cache = new \O2System\Cache;
+Using Redis Storage Engine
+--------------------------
+```php
+use O2System\Cache
+$cache = new Cache;
 $redis = $cache->setup([
    'driver' => 'redis', 
    'socket' => 'tcp' // 'tcp' or 'unix'
