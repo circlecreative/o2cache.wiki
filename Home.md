@@ -44,7 +44,12 @@ Using Memcached Storage Engine
 ```php
 use O2System\Cache
 $cache = new Cache;
-$memcached = $cache->setup(['driver' => 'memcached', 'host' => '127.0.0.1', 'port' => 11211, 'weight' => 1]);
+$memcached = $cache->setup(array(
+    'driver' => 'memcached', 
+    'host' => '127.0.0.1', 
+    'port' => 11211, 
+    'weight' => 1
+));
 
 if( ! $foo = $memcached->get('foo') )
 {
@@ -78,14 +83,14 @@ Using Redis Storage Engine
 ```php
 use O2System\Cache
 $cache = new Cache;
-$redis = $cache->setup([
+$redis = $cache->setup(array(
    'driver' => 'redis', 
    'socket' => 'tcp' // 'tcp' or 'unix'
    'host' => '127.0.0.1', 
    'port' => 6379, 
    'password' => 'your-password' // (optional)
    'timeout' => 5
-]);
+));
 
 // 5 Minutes Redis Cache
 if( ! $foo = $redis->get('foo') )
