@@ -117,7 +117,7 @@ Clean entire cache. If the deletion of the cache items fails, the method will re
 /*
  * @return bool
  */
-$cache->clean();
+$cache->destroy();
 ```
 
 Cache Info
