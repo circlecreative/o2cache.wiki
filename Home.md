@@ -16,8 +16,8 @@ Another amazing product from [PT. Lingkar Kreasi (Circle Creative)][1], released
 
 Documentation
 -------
-[English](https://github.com/circlecreative/o2cache/wiki/Documentation-(EN))
-[Indonesian](https://github.com/circlecreative/o2cache/wiki/Documentation-(ID))
+* [English](https://github.com/circlecreative/o2cache/wiki/Documentation-(EN))
+* [Indonesian](https://github.com/circlecreative/o2cache/wiki/Documentation-(ID))
 
 Credits
 -------
