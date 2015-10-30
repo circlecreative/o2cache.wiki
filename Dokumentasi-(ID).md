@@ -5,7 +5,7 @@ Cara terbaik untuk menginstall [O2Cache](https://packagist.org/packages/o2system
 composer require o2system/o2cache:"dev-master"
 ```
 
-Cara menginisialisasi O2Cahce
+Cara menginisialisasi O2Cache
 ----------------------
 ```php
 use O2System\Cache;
@@ -46,7 +46,7 @@ $cache->get('CACHE_ID');
 
 Cara Menyimpan Cache
 ----------
-Menyimpan data kedalam Engine Cache. Jika proses penyimpanan gagal maka akan membalikan (boolean) FALSE.
+Menyimpan data kedalam cache storage. Jika proses penyimpanan gagal maka akan membalikan (boolean) FALSE.
 
 ```php
 /*
@@ -62,7 +62,7 @@ $cache->save('CACHE_ID', 'CACHE_DATA', 3600, FALSE);
 
 Cara Menghapus Cache
 ------------
-Menghapus data dari Engine Cahche. Jika proses penghapusan gagal maka akan membalikan (boolean) FALSE. 
+Menghapus data dari cache storage. Jika proses penghapusan gagal maka akan membalikan (boolean) FALSE. 
 
 ```php
 /*
@@ -110,13 +110,13 @@ $cache->decrement('iterator', 2); // result: 'iterator' is now 3.
 
 Membersihkan Cache
 -----------
-Membersihkan seluruh Cahce. Jika penghapusan item cache yang gagal, metode yang akan mengembalikan (boolean) FALSE.
+Membersihkan seluruh cache. Jika penghapusan item cache yang gagal, metode yang akan mengembalikan (boolean) FALSE.
 
 ```php
 /*
  * @return bool
  */
-$cache->clean();
+$cache->destroy();
 ```
 
 Mencari info Cache
@@ -132,7 +132,7 @@ var_dump( $cache->info() );
 
 cara Menggunakan Cache dengan teknik metadata
 -------------------
-Mengambil rincian informasi dalam bentuk metadata. struktur metadata yang dikembalikan tergantung dari Engine Cache yang digunakan.
+Mengambil rincian informasi dalam bentuk metadata. Struktur informasi metadata tergantung dari storage engine cache yang digunakan.
 
 ```php
 /*
