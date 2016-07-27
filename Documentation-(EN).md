@@ -1,33 +1,52 @@
-Installation
-------------
+# Installation
+
 The best way to install [O2Cache](https://packagist.org/packages/o2system/o2cache) is to use [Composer](https://getcomposer.org)
 ```
 composer require o2system/o2cache:"dev-master"
 ```
 
-Initializing a Cache
-----------------------
+# Initializing a Cache
+
 ```php
 use O2System\Cache;
 
-// Without Fallback Driver
-$cache = new Cache(['driver' => 'redis']);
+// Single Initialization 
+$cache = new Cache(
+			[
+				'handler'  => 'redis',
+				'host'     => '127.0.0.1',
+				'password' => NULL,
+				'port'     => 6379,
+				'timeout'  => 0,
+				'prefix'   => '',
+			] );
 
-// With Fallback Driver
-$cache = new Cache(array(
-    'storage' => ['driver' => 'redis'],
-    'fallback' => ['driver' => 'files', 'path' => 'path/to/cache/']
-));
+// Multiple Initialization
+$cache = new Cache(
+			[
+				'default' => [
+					'handler'  => 'redis',
+					'host'     => '127.0.0.1',
+					'password' => NULL,
+					'port'     => 6379,
+					'timeout'  => 0,
+					'prefix'   => '',
+				],
+				'files'   => [
+					'handler' => 'file',
+					'path'    => 'path/to/files/cache/directory/',
+				],
+			] );
 ```
 > $cache will be used as an example variable at this documentation page.
 
-Using Files Storage Engine
---------------------------
+### Using File Storage Platform Configuration
+
 ```php
 use O2System\Cache
 
 $cache = new Cache(array(
-    'driver' => 'files', 
+    'handler' => 'file', 
     'path' => 'path/to/cache/directory/'
 ));
 
@@ -41,12 +60,12 @@ if( ! $foo = $cache->get('foo') )
 }
 ```
 
-Using APC Storage Engine
-------------------------
+### Using APC Storage Plaform Configuration
+
 ```php
 use O2System\Cache
 
-$cache = new Cache(['driver' => 'apc']);
+$cache = new Cache(['handler' => 'apc']);
 
 if( ! $foo = $cache->get('foo') )
 {
@@ -58,17 +77,17 @@ if( ! $foo = $cache->get('foo') )
 }
 ```
 
-Using Memcached Storage Engine
-------------------------------
+### Using Memcached Storage Platform Configuration
+
 ```php
 use O2System\Cache
 
-$cache = new Cache(array(
-    'driver' => 'memcached', 
+$cache = new Cache([
+    'handler' => 'memcached', 
     'host' => '127.0.0.1', 
     'port' => 11211, 
     'weight' => 1
-));
+]);
 
 if( ! $foo = $cache->get('foo') )
 {
@@ -80,12 +99,12 @@ if( ! $foo = $cache->get('foo') )
 }
 ```
 
-Using Wincache Storage Engine
------------------------------
+### Using Wincache Storage Platform Configuration
+
 ```php
 use O2System\Cache
 
-$cache = new Cache(['driver' => 'wincache']);
+$cache = new Cache(['handler' => 'wincache']);
 
 if( ! $foo = $cache->get('foo') )
 {
@@ -97,19 +116,36 @@ if( ! $foo = $cache->get('foo') )
 }
 ```
 
-Using Redis Storage Engine
---------------------------
+### Using XCache Storage Platform Configuration
+
 ```php
 use O2System\Cache
 
-$cache = new Cache(array(
-   'driver' => 'redis', 
+$cache = new Cache(['handler' => 'xcache']);
+
+if( ! $foo = $cache->get('foo') )
+{
+  echo 'Saving to the cache!<br />';
+  $foo = 'foobar!';
+
+  // Save into the cache for 5 minutes
+  $cache->save('foo', $foo, 300);
+}
+```
+
+### Using Redis Storage Platform Configuration
+
+```php
+use O2System\Cache
+
+$cache = new Cache([
+   'handler' => 'redis', 
    'socket' => 'tcp' // 'tcp' or 'unix'
    'host' => '127.0.0.1', 
    'port' => 6379, 
-   'password' => 'your-password' // (optional)
+   'password' => NULL // (string|NULL)
    'timeout' => 5
-));
+]);
 
 // 5 Minutes Redis Cache
 if( ! $foo = $cache->get('foo') )
@@ -132,47 +168,95 @@ if( ! $forever = $cache->get('forever') )
 }
 ```
 
-Is Supported
-------------
+# O2System\Cache Class Reference
+
+### Load Storage Platform
+```php
+/**
+ * Load
+ *
+ * Cache storage handler loader
+ *
+ * @param string     $storage Object Handler Identifier
+ * @param array|null $config  Handler config configuration, if null will be try to load from defined config
+ *
+ * @access  public
+ * @return  mixed
+ * @throws  \O2System\Cache\UnsupportedHandlerException
+ */	
+$files = $cache->load('files', array $config = []);
+```
+Calling handler object using magic method
+```php
+$cache->files->get('CACHE_KEY');
+```
+
+### Is Supported
 ```php
 /*
  * @return bool
- * @throws BadFunctionCallException
  */
-$cache->is_supported();
+Cache::isSupported( 'redis' );
 ```
 
-Get Cache
----------
+# Platform HandlerInterface Class Reference
+
+### Get Current Platform
+```php
+/**
+ * @return string
+ */
+$cache->getPlatform();
+```
+
+### Set Config
+Use to help manually initialize cache platform handler.
+
+```php
+use O2System\Handlers\Files;
+use O2System\Cache\Config;
+
+$files = new Files;
+$files->setConfig( new Config( ['path' => 'path/to/files/cache/directory/' ] );
+$files->initialize();
+```
+
+### Set Key Prefix
+```php
+/*
+ * @return HandlerInterface
+ */
+$cache->setPrefix('STRING_KEY_PREFIX');
+```
+
+### Get Cache
 Look for cached item in the cache storage engine by ID. If item exists will returning the cached data and if not will returning FALSE.
 
 ```php
 /*
- * @param string $id Cache ID
+ * @param string $key Cache key name
  *
- * @return bool
+ * @return mixed
  */
-$cache->get('CACHE_ID');
+$cache->get('CACHE_KEY');
 ```
 
-Save Cache
-----------
+### Save Cache
 Save an item into the cache storage engine. If saving item fails, the method will returning FALSE.
 
 ```php
 /*
- * @param string    $id   Cache Item ID.
+ * @param string    $key  Cache Item Key Name.
  * @param mixed     $data Cache Data, can be fill with string, array or object.
  * @param int|bool  $ttl  Cache Lifetime.
  * @param bool      $raw  Whether to store the raw value
  *
  * @return bool
  */
-$cache->save('CACHE_ID', 'CACHE_DATA', 3600, FALSE);
+$cache->save('CACHE_KEY', 'CACHE_DATA', 3600, FALSE);
 ```
 
-Delete Cache
-------------
+### Delete Cache
 Delete a specific item from the cache storage engine. If item deletion fails, the method will returning FALSE. 
 
 ```php
@@ -184,8 +268,7 @@ Delete a specific item from the cache storage engine. If item deletion fails, th
 $cache->delete('CACHE_ID');
 ```
 
-Atomic Increment
-----------------
+### Atomic Increment
 Performs atomic incrementation of a raw stored value.
 
 ```php
@@ -202,8 +285,7 @@ $cache->increment('iterator'); // result: 'iterator' is now 3.
 $cache->increment('iterator', 3); // result: 'iterator' is now 6.
 ```
 
-Atomic Decrement
-----------------
+### Atomic Decrement
 Performs atomic decrementation of a raw stored value.
 
 ```php
@@ -220,8 +302,7 @@ $cache->decrement('iterator'); // result: 'iterator' is now 5.
 $cache->decrement('iterator', 2); // result: 'iterator' is now 3.
 ```
 
-Clean Cache
------------
+### Clean Cache
 Clean entire cache. If the deletion of the cache items fails, the method will returning FALSE.
 
 ```php
@@ -231,26 +312,32 @@ Clean entire cache. If the deletion of the cache items fails, the method will re
 $cache->destroy();
 ```
 
-Cache Info
-----------
-Returning metadata information off the entire cache. The information returned and the structure of the metadata is dependent on which storage engine is being used.
+### Cache Info
+Returning metadata information off the entire cache. The information returned and the structure of the metadata is dependent on which storage platform is being used.
 
 ```php
 /*
  * @return mixed
  */
-var_dump( $cache->info() );
+var_dump( $cache->getInfo() );
 ```
 
-Cache Item Metadata
--------------------
-Return detailed metadata information on a specific item in the storage engine. The information returned and the structure of the metadata is dependent on which storage engine is being used.
+### Cache Item Metadata
+Return detailed metadata information on a specific item in the storage engine. The information returned and the structure of the metadata is dependent on which storage platform is being used.
 
 ```php
 /*
- * @param string $id Cache ID
+ * @param string $key Cache Key
  *
  * @return mixed
  */
-var_dump( $cache->get_metadata('CACHE_ID') );
+var_dump( $cache->getMetadata('CACHE_KEY') );
+```
+
+### Is Supported
+```php
+/*
+ * @return bool
+ */
+$cache->isSupported();
 ```
