@@ -2,7 +2,7 @@
 
 The best way to install [O2Cache](https://packagist.org/packages/o2system/o2cache) is to use [Composer](https://getcomposer.org)
 ```
-composer require o2system/o2cache:"dev-master"
+composer require o2system/o2cache
 ```
 
 # Initializing a Cache
@@ -209,7 +209,7 @@ Cache::isSupported( 'redis' );
 $cache->getPlatform();
 ```
 
-### Set Config
+### Set Config and Initialize
 Use to help manually initialize cache platform handler.
 
 ```php
@@ -217,7 +217,15 @@ use O2System\Handlers\Files;
 use O2System\Cache\Config;
 
 $files = new Files;
+
+/*
+ * @return void
+ */
 $files->setConfig( new Config( ['path' => 'path/to/files/cache/directory/' ] );
+
+/*
+ * @return void
+ */
 $files->initialize();
 ```
 
