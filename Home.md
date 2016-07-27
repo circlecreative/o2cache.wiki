@@ -3,21 +3,28 @@ O2Cache
 
 [![Latest Stable Version](https://poser.pugx.org/o2system/o2cache/v/stable)](https://packagist.org/packages/o2system/o2cache) [![Total Downloads](https://poser.pugx.org/o2system/o2cache/downloads)](https://packagist.org/packages/o2system/o2cache) [![Latest Unstable Version](https://poser.pugx.org/o2system/o2cache/v/unstable)](https://packagist.org/packages/o2system/o2cache) [![License](https://poser.pugx.org/o2system/o2cache/license)](https://packagist.org/packages/o2system/o2cache)
 
-[O2Cache][3] is an Open Source Cache Management Driver Library. 
+[O2Cache][3] is an Open Source PHP Cache Storage Handler. 
 Wrappers around some of the most popular cache storage engine. 
 All but file-based caching require specific server requirements, and a Fatal Exception will be thrown if server requirements are not met. 
 Another amazing product from [PT. Lingkar Kreasi (Circle Creative)][1], released under MIT License.
 
-[O2Cache][3] is build for working more powerfull with O2System Framework, but also can be used for integrated with others as standalone version with limited features.
+[O2Cache][3] is build for working more powerful with [O2System Framework](https://github.com/circlecreative/o2system), but also can be used for integrated with others as standalone version with limited features.
 
 [O2Cache][3] not just created on the fly but also store the tables information schema into database, it will become very useful in the future.
 
-[O2Cache][3] is insipired by [CodeIgniter][10] Cache Driver, so [O2Cache][3] is has also functionality similar with them, but a little bit different at the syntax.
+Supported Storage Handlers
+---------------------------
+* File-based Caching
+* [ Alternative PHP Cache (APC) Caching ](http://php.net/apc)
+* [ Memcached Caching ](http://php.net/memcached)
+* [ Redis Caching ](https://github.com/phpredis/phpredis)
+* [ Wincache Caching ](http://php.net/wincache)
+* [ XCache Caching ](https://xcache.lighttpd.net/)
 
 Documentation
 -------
-* [English](https://github.com/circlecreative/o2cache/wiki/Documentation-(EN))
-* [Indonesian](https://github.com/circlecreative/o2cache/wiki/Documentation-(ID))
+* [English](https://github.com/circlecreative/o2cache/wiki/Documentation)
+* [Indonesian](https://github.com/circlecreative/o2cache/wiki/Dokumentasi)
 
 Credits
 -------
