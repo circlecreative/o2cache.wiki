@@ -210,7 +210,7 @@ $cache->getPlatform();
 ```
 
 ### Set Config and Initialize
-Use to help manually initialize cache platform handler.
+Use to help manually initialize standalone cache platform handler.
 
 ```php
 use O2System\Handlers\Files;
