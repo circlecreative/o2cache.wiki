@@ -30,7 +30,7 @@ Credits
 -------
 * Founder and Lead Projects: [Steeven Andrian Salim (steevenz.com)][7]
 * Github Pages Designer and Writer: [Teguh Rianto](http://teguhrianto.tk)
-* Wiki Writer: [Steeven Andrian Salim](http://steevenz.com) (EN), Aradea Hind (ID)
+* Wiki Writer: [Steeven Andrian Salim](http://steevenz.com) (EN), [Ayun Gagrag Aribowo](http://ayun.co]
 * Special Thanks To: Yudi Primaputra (CTO - PT. YukBisnis Indonesia)
 
 <a href="https://twitter.com/intent/tweet?text=Open+Source+Cache+Management+Driver+Library.+Wrappers+around+some+of+the+most+popular+cache+storage+engine.+&url=https%3A%2F%2Fgithub.com%2Fcirclecreative%2Fo2cache&hashtags=cache%2C+phplibraries%2C+phpclass%2C+o2system%2C+circlecreative&original_referer=http%3A%2F%2Fgithub.com%2F&tw_p=tweetbutton" target="_blank">
