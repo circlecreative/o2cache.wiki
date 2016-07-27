@@ -186,10 +186,12 @@ if( ! $forever = $cache->get('forever') )
  */	
 $files = $cache->load('files', array $config = []);
 ```
-Calling handler object using magic method
+
+### Calling handler object using magic method
 ```php
 $cache->files->get('CACHE_KEY');
 ```
+> supported only if you're using multiple initialize.
 
 ### Is Supported
 ```php
